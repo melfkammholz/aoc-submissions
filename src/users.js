@@ -41,12 +41,12 @@ export async function loadUsers() {
     // },
     {
       name: "Melf",
-      lang: _ => "lean",
-      langName: _ => "Lean",
+      lang: _ => "haskell",
+      langName: _ => "Haskell",
       ...gitHubUrls({
         user: "melfkammholz",
         repo: `aoc${shortYear}`,
-        path: (day, part) => `Day${pad(day + 1, 2)}/${["A", "B"][part]}.lean`
+        path: (day, part) => `Day${pad(day + 1, 2)}/${["A", "B"][part]}.hs`
       })
     },
     // {
