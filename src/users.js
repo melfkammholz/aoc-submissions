@@ -382,7 +382,7 @@ export async function loadUsers() {
     {
       name: "Yuyupi",
       lang: _ => "rust",
-      langName: _ => "Rust"
+      langName: _ => "Rust",
       ...gitHubUrls({
         user: "Yuyuupi",
         repo: "aoc${year}",
