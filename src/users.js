@@ -379,6 +379,17 @@ export async function loadUsers() {
         path: (day, part) => `AdventOfCode/${year}/Day_${pad(day + 1, 2)}/part${part + 1}.cpp`
       })
     },
+    {
+      name: "Yuyupi",
+      lang: _ => "rust",
+      langName: _ => "Rust"
+      ...gitHubUrls({
+        user: "Yuyuupi",
+        repo: "aoc${year}",
+        branch: "main",
+        path: (day, part) => `src/day${day + 1}${part + 1}.rs`
+      })
+    }
   ];
 
   if (new Set(users.map(u => u.name)).size != users.length) {
