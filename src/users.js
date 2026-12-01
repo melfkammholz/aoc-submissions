@@ -10,6 +10,7 @@ export async function loadUsers() {
   // const magi3rPaths = await (await fetch(`https://raw.githubusercontent.com/Magi3r/AoC-${year}/main/paths.json`)).json().catch(() => ({}));
   // const hendrick404Paths = await (await fetch(`https://raw.githubusercontent.com/hendrick404/advent-of-code-${year}/main/paths.json`)).json().catch(() => ({}));
   const HappyHPaths = await (await fetch(`https://raw.githubusercontent.com/realHappyH/aoc/main/paths.json`)).json().catch(() => ({}));
+  const SturmEntePaths = await (await fetch(`https://raw.githubusercontent.com/SturmEnte/advent-of-code/main/${year}/paths.json`)).json().catch(() => ({}));
 
   // const fwcdSolution = (day, part) => (fwcdPaths[day]?.parts ?? [])[part] ?? fwcdPaths[day];
   const SGSolution = (day, part) => (SGPaths[day]?.parts ?? [])[part] ?? SGPaths[day];
@@ -347,13 +348,14 @@ export async function loadUsers() {
     },
     {
       name: "SturmEnte",
-      lang: _ => "python",
-      langName: _ => "Python",
+      lang: (day, _) => SturmEntePaths[day]?.lang,
+      langName: (day, _) => SturmEntePaths[day]?.langName ?? "Unknown",
+      langAnnotation: "Today: ",
       ...gitHubUrls({
         user: "SturmEnte",
         repo: "advent-of-code",
         branch: "main",
-        path: (day, part) => `${year}/day ${day + 1}/part${part + 1}.py`
+        path: (day, part) => `${year}/day ${day + 1}/part${part + 1}.${SturmEntePaths[day]?.extension ?? "py"}`
       })
     },
     {
