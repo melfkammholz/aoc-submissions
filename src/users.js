@@ -335,6 +335,17 @@ export async function loadUsers() {
       })
     },
     {
+      name: "Unbekannt",
+      lang: _ => "python",
+      langName: _ => "Python",
+      ...gitHubUrls({
+        user: "Unbekannt28",
+        repo: "advent-of-code-2026",
+        branch: "main",
+        path: (day, part) => `day${day + 1}/part${part + 1}.py`
+      })
+    },
+    {
       name: "SturmEnte",
       lang: _ => "python",
       langName: _ => "Python",
