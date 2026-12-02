@@ -20,7 +20,7 @@ export async function loadUsers() {
   const users = [
     {
       name: "Alexander P",
-      lang: _ => "clike",
+      lang: _ => "cpp",
       langName: _ => "C++",
       ...gitHubUrls({
         user: "Zeldacrafter",
@@ -285,7 +285,7 @@ export async function loadUsers() {
     },
     {
       name: "mhu",
-      lang: _ => "c++",
+      lang: _ => "cpp",
       langName: _ => "C++",
       ...gitHubUrls({
         user: "marekhummel",
@@ -383,7 +383,7 @@ export async function loadUsers() {
     },
     {
       name: "Rajib",
-      lang: _ => "clike",
+      lang: _ => "cpp",
       langName: _ => "C++",
       ...gitHubUrls({
         user: "RajibTheKing",
