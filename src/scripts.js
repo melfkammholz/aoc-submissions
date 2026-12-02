@@ -1,5 +1,6 @@
 import { year } from './constants.js';
 import { loadUsers } from './users.js';
+import { disposeScratchPreview, showScratchSolution } from './scratch.js';
 
 window.addEventListener("load", async () => {
   const mod = (x, m) => (x % m + m) % m;
@@ -28,9 +29,15 @@ window.addEventListener("load", async () => {
 
   async function loadSolution(user, day, part) {
     const url = user.solutionUrl(day, part);
+    const lang = user.lang(day, part);
+
+    if (lang === "scratch") {
+      return showScratchSolution(url);
+    }
+    disposeScratchPreview();
+
     const preEl = document.createElement("pre");
     const codeEl = document.createElement("code");
-    const lang = user.lang(day, part);
     const encoding = ("encoding" in user ? user.encoding(day, part) : null) || "utf-8";
     const decoder = new TextDecoder(encoding);
     try {

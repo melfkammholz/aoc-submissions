@@ -62,16 +62,16 @@ export async function loadUsers() {
     //     path: (day, part) => fwcdSolution(day, part)?.path
     //   })
     // },
-    // {
-    //   name: "Yorik Hansen",
-    //   lang: _ => "python",
-    //   langName: _ => "Python",
-    //   ...gitHubUrls({
-    //     user: "YorikHansen",
-    //     repo: "AdventOfCode",
-    //     path: (day, part) => `${year}/day${pad(day + 1, 2)}/part${part + 1}.py`
-    //   })
-    // },
+    {
+      name: "Yorik Hansen",
+      lang: _ => "scratch",
+      langName: _ => "Scratch",
+      ...gitHubUrls({
+        user: "YorikHansen",
+        repo: "AdventOfCode",
+        path: day => `${year}/day${pad(day + 1, 2)}.sb3`
+      })
+    },
     {
       name: "Skgland",
       lang: _ => "rust",
