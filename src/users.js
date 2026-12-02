@@ -224,7 +224,7 @@ export async function loadUsers() {
       langName: _ => "F#",
       ...gitHubUrls({
         user: "hype09",
-        repo: "aoc2025",
+        repo: "aoc2026",
         branch: "master",
         path: (day, part) => `Day${pad(day + 1, 2)}/Part${pad(part + 1, 2)}.fs`
       })
