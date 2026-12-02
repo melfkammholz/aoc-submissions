@@ -56,6 +56,11 @@
   display: inline-block;
 }
 
+.scratch-workspace {
+  height: calc(100vh - 13em);
+  min-height: 400px;
+  overflow: hidden;
+}
 
 /* X-Small devices (e.g. portrait phones) */
 @media (max-width: 576px) {
