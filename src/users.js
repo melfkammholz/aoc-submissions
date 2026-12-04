@@ -402,6 +402,13 @@ export async function loadUsers() {
         branch: "main",
         path: (day, part) => `src/day${day + 1}${part + 1}.rs`
       })
+    },
+    {
+      name: "Basti",
+      lang: _ => "haskell",
+      langName: _ => "Haskell",
+      solutionUrl: (day, part) => `https://code.wolke29.de/baschi29/Advent-of-Code/raw/branch/main/${year}/${pad(day + 1, 2)}/${day + 1}-${part + 1}.hs`,
+      solutionWebUrl: (day, part) => `https://code.wolke29.de/baschi29/Advent-of-Code/src/branch/main/${year}/${pad(day + 1, 2)}/${day + 1}-${part + 1}.hs`
     }
   ];
 
