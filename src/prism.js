@@ -75,3 +75,115 @@ Prism.languages.lean = {
   'symbol': /[⟨⟩⌈⌉⌊⌋⦃⦄]/
 };
 
+Prism.languages.uiua = {
+	// # comment
+	'comment': /#.*/,
+
+	// Multiline string lines:  $ some text
+	'multiline-string': {
+		pattern: /(^[ \t]*)\$(?: .*)?$/m,
+		lookbehind: true,
+		alias: 'string'
+	},
+
+	// Format strings: $"Hello _!"
+	'format-string': {
+		pattern: /\$"(?:\\[\s\S]|[^\\"])*"/,
+		greedy: true,
+		alias: 'string',
+		inside: {
+			'interpolation': {
+				pattern: /_/,
+				alias: 'variable'
+			},
+			'escape': /\\(?:x[\da-fA-F]{2}|u[\da-fA-F]{4}|[\s\S])/
+		}
+	},
+
+	// Regular strings: "hello"
+	'string': {
+		pattern: /"(?:\\[\s\S]|[^\\"])*"/,
+		greedy: true,
+		inside: {
+			'escape': /\\(?:x[\da-fA-F]{2}|u[\da-fA-F]{4}|[\s\S])/
+		}
+	},
+
+	// Characters: @a  @\n  @\x41
+	'char': {
+		pattern: /@(?:\\(?:x[\da-fA-F]{2}|u[\da-fA-F]{4}|[\s\S])|[^\\\n])/,
+		alias: 'string'
+	},
+
+	// Labels: $name
+	'label': {
+		pattern: /\$[A-Za-z][A-Za-z\d]*/,
+		alias: 'symbol'
+	},
+
+	// System functions: &fras, &p, &sc ...
+	'system-function': {
+		pattern: /&[A-Za-z]+/,
+		alias: 'builtin'
+	},
+
+	// Bindings: name ←   (identifier followed by ← or ↚)
+	'definition': {
+		pattern: /[A-Za-z][A-Za-z\d]*[!‼]*(?=[ \t]*[←↚])/,
+		alias: 'function-variable'
+	},
+
+	// Identifiers, including macros ending in ! or ‼
+	'identifier': {
+		pattern: /[A-Za-z][A-Za-z\d]*[!‼]*/,
+		alias: 'variable'
+	},
+
+	// Numbers, with ¯ as the negative sign and e for exponents
+	'number': /¯?(?:\d+(?:\.\d+)?(?:e¯?\d+)?)/i,
+
+	// Constants
+	'constant': /[ηπτ∞]/,
+
+	// Dyadic modifiers (take two functions)
+	'dyadic-modifier': {
+		pattern: /[⊃⊓⊕⊜⍢⍣⨬⍤⬚⍜∪]/,
+		alias: 'keyword'
+	},
+
+	// Monadic modifiers (take one function)
+	'monadic-modifier': {
+		pattern: /[\/∧\\∵≡⍚⊞⧈⍥⟜⊸⤙⤚◡⌅◠⋅⊙∩°¨˙˜◇⌃⧋]/,
+		alias: 'operator'
+	},
+
+	// Monadic functions
+	'monadic-function': {
+		pattern: /[¬±¯⌵√○⌊⌈⁅⧻△⇡⊢⊣⇌♭¤⋯⍉⍆⍏⍖⊚⊛◴◰⧆□⋕⚂⍘⊔]/,
+		alias: 'function'
+	},
+
+	// Dyadic functions
+	'dyadic-function': {
+		pattern: /[=≠<≤>≥+\-×÷◿ⁿ↧↥∠ℂ⊂⊏⊡↯↙↘↻⊗∊⌕⨂≍⊟▽⍉]/,
+		alias: 'class-name'
+	},
+
+	// Stack manipulation
+	'stack': {
+		pattern: /[.,:;∘]/,
+		alias: 'builtin'
+	},
+
+	// Binding arrows
+	'assignment': {
+		pattern: /[←↚]/,
+		alias: 'operator'
+	},
+
+	// Brackets, function separators, strand/array syntax
+	'punctuation': /[()\[\]{}|_‿]/
+};
+
+Prism.languages.ua = Prism.languages.uiua;
+
