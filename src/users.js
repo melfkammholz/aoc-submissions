@@ -9,13 +9,13 @@ export async function loadUsers() {
   // const kazumiPaths = await (await fetch(`https://raw.githubusercontent.com/Dormanil/Advent-of-Code/${year}/exceptionInfo.json`)).json().catch(() => ({}));
   // const magi3rPaths = await (await fetch(`https://raw.githubusercontent.com/Magi3r/AoC-${year}/main/paths.json`)).json().catch(() => ({}));
   // const hendrick404Paths = await (await fetch(`https://raw.githubusercontent.com/hendrick404/advent-of-code-${year}/main/paths.json`)).json().catch(() => ({}));
-  const HappyHPaths = await (await fetch(`https://raw.githubusercontent.com/realHappyH/aoc/main/paths.json`)).json().catch(() => ({}));
+  // const HappyHPaths = await (await fetch(`https://raw.githubusercontent.com/realHappyH/aoc/main/paths.json`)).json().catch(() => ({}));
   const SturmEntePaths = await (await fetch(`https://raw.githubusercontent.com/SturmEnte/advent-of-code/main/${year}/paths.json`)).json().catch(() => ({}));
 
   // const fwcdSolution = (day, part) => (fwcdPaths[day]?.parts ?? [])[part] ?? fwcdPaths[day];
   const SGSolution = (day, part) => (SGPaths[day]?.parts ?? [])[part] ?? SGPaths[day];
   // const magi3rSolution = (day, part) => (magi3rPaths[day]?.parts ?? [])[part] ?? magi3rPaths[day];
-  const HappyHSolution = (day, part) => (HappyHPaths[day]?.parts ?? [])[part] ?? HappyHPaths[day];
+  // const HappyHSolution = (day, part) => (HappyHPaths[day]?.parts ?? [])[part] ?? HappyHPaths[day];
 
   const users = [
     {
@@ -93,26 +93,26 @@ export async function loadUsers() {
     //     path: (day, part) => `${year}/${pad(day + 1, 2)}/${part + 1}.py`
     //   })
     // },
-    {
-      name: "H1tchhiker",
-      lang: _ => "typescript",
-      langName: _ => "TypeScript",
-      ...gitHubUrls({
-        user: "n00on",
-        repo: "AdventOfCode",
-        path: day => `${year}/day${pad(day + 1, 2)}.ts`
-      })
-    },
-    {
-      name: "H1ghBre4k3r",
-      lang: _ => "rust",
-      langName: _ => "Rust",
-      ...gitHubUrls({
-        user: "H1ghBre4k3r",
-        repo: `aoc-${year}`,
-        path: day => `src/day_${pad(day + 1, 2)}.rs`
-      })
-    },
+    // {
+    //   name: "H1tchhiker",
+    //   lang: _ => "typescript",
+    //   langName: _ => "TypeScript",
+    //   ...gitHubUrls({
+    //     user: "n00on",
+    //     repo: "AdventOfCode",
+    //     path: day => `${year}/day${pad(day + 1, 2)}.ts`
+    //   })
+    // },
+    // {
+    //   name: "H1ghBre4k3r",
+    //   lang: _ => "rust",
+    //   langName: _ => "Rust",
+    //   ...gitHubUrls({
+    //     user: "H1ghBre4k3r",
+    //     repo: `aoc-${year}`,
+    //     path: day => `src/day_${pad(day + 1, 2)}.rs`
+    //   })
+    // },
     {
       name: "Zihark",
       lang: _ => "haskell",
@@ -303,38 +303,38 @@ export async function loadUsers() {
     //     path: (day, part) => `${year}/${day + 1}${["a", "b"][part]}.py`
     //   })
     // },
-    {
-      name: "ggb",
-      lang: _ => "clojure",
-      langName: _ => "Clojure",
-      ...gitHubUrls({
-        user: "ggb",
-        repo: "advent-of-code-2025",
-        path: (day, part) => `src/ggb/day${day + 1}.clj`
-      })
-    },
-    {
-      name: "qr",
-      lang: _ => "rust",
-      langName: _ => "Rust",
-      ...gitHubUrls({
-        user: "QuantumRange",
-        repo: "aoc25",
-        branch: "master",
-        path: (day, part) => `src/day${day + 1}${part + 1}.rs`
-      })
-    },
-    {
-      name: "Eddykasp",
-      lang: _ => "python",
-      langName: _ => "Python",
-      ...gitHubUrls({
-        user: "Eddykasp",
-        repo: "AoC25",
-        branch: "main",
-        path: (day, part) => `day${pad(day + 1, 2)}/part${part + 1}.py`
-      })
-    },
+    // {
+    //   name: "ggb",
+    //   lang: _ => "clojure",
+    //   langName: _ => "Clojure",
+    //   ...gitHubUrls({
+    //     user: "ggb",
+    //     repo: "advent-of-code-2025",
+    //     path: (day, part) => `src/ggb/day${day + 1}.clj`
+    //   })
+    // },
+    // {
+    //   name: "qr",
+    //   lang: _ => "rust",
+    //   langName: _ => "Rust",
+    //   ...gitHubUrls({
+    //     user: "QuantumRange",
+    //     repo: "aoc25",
+    //     branch: "master",
+    //     path: (day, part) => `src/day${day + 1}${part + 1}.rs`
+    //   })
+    // },
+    // {
+    //   name: "Eddykasp",
+    //   lang: _ => "python",
+    //   langName: _ => "Python",
+    //   ...gitHubUrls({
+    //     user: "Eddykasp",
+    //     repo: "AoC25",
+    //     branch: "main",
+    //     path: (day, part) => `day${pad(day + 1, 2)}/part${part + 1}.py`
+    //   })
+    // },
     {
       name: "Unbekannt",
       lang: _ => "python",
@@ -358,47 +358,47 @@ export async function loadUsers() {
         path: (day, part) => `${year}/day ${day + 1}/part${part + 1}.${SturmEntePaths[day]?.extension ?? "py"}`
       })
     },
-    {
-      name: "YoEnte",
-      lang: _ => "python",
-      langName: _ => "Python",
-      ...gitHubUrls({
-        user: "YoEnte",
-        repo: "adventofcode-solutions",
-        branch: "master",
-        path: (day, part) => `${year}/${pad(day + 1, 2)}/${['a', 'b'][part]}.py`
-      })
-    },
-    {
-      name: "HappyH",
-      lang: (day, part) => HappyHSolution(day, part)?.lang?.codemirror,
-      langAnnotation: "Today: ",
-      langName: (day, part) => HappyHSolution(day, part)?.lang?.name ?? "Unknown",
-      encoding: (day, part) => HappyHSolution(day, part)?.encoding,
-      ...gitHubUrls({
-        user: "realHappyH",
-        repo: `aoc`,
-        path: (day, part) => HappyHSolution(day, part)?.path[part]
-      })
-    },
-    {
-      name: "Rajib",
-      lang: _ => "cpp",
-      langName: _ => "C++",
-      ...gitHubUrls({
-        user: "RajibTheKing",
-        repo: "ACMProgramming",
-        branch: "master",
-        path: (day, part) => `AdventOfCode/${year}/Day_${pad(day + 1, 2)}/part${part + 1}.cpp`
-      })
-    },
+    // {
+    //   name: "YoEnte",
+    //   lang: _ => "python",
+    //   langName: _ => "Python",
+    //   ...gitHubUrls({
+    //     user: "YoEnte",
+    //     repo: "adventofcode-solutions",
+    //     branch: "master",
+    //     path: (day, part) => `${year}/${pad(day + 1, 2)}/${['a', 'b'][part]}.py`
+    //   })
+    // },
+    // {
+    //   name: "HappyH",
+    //   lang: (day, part) => HappyHSolution(day, part)?.lang?.codemirror,
+    //   langAnnotation: "Today: ",
+    //   langName: (day, part) => HappyHSolution(day, part)?.lang?.name ?? "Unknown",
+    //   encoding: (day, part) => HappyHSolution(day, part)?.encoding,
+    //   ...gitHubUrls({
+    //     user: "realHappyH",
+    //     repo: `aoc`,
+    //     path: (day, part) => HappyHSolution(day, part)?.path[part]
+    //   })
+    // },
+    // {
+    //   name: "Rajib",
+    //   lang: _ => "cpp",
+    //   langName: _ => "C++",
+    //   ...gitHubUrls({
+    //     user: "RajibTheKing",
+    //     repo: "ACMProgramming",
+    //     branch: "master",
+    //     path: (day, part) => `AdventOfCode/${year}/Day_${pad(day + 1, 2)}/part${part + 1}.cpp`
+    //   })
+    // },
     {
       name: "Yuyupi",
       lang: _ => "rust",
       langName: _ => "Rust",
       ...gitHubUrls({
         user: "Yuyuupi",
-        repo: "aoc${year}",
+        repo: `aoc${year}`,
         branch: "main",
         path: (day, part) => `src/day${day + 1}${part + 1}.rs`
       })
