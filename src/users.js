@@ -290,7 +290,7 @@ export async function loadUsers() {
       ...gitHubUrls({
         user: "marekhummel",
         repo: `advent-of-code`,
-        path: (day, part) => `src/${year}/cpp/solutions/day${pad(day + 1, 2)}.hpp`
+        path: (day, part) => `src/${year}/cpp/solutions/day${pad(day + 1, 2)}.cpp`
       })
     },
     // {
